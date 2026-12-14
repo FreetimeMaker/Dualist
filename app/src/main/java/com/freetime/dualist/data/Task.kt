@@ -7,12 +7,11 @@ import kotlinx.serialization.Serializable
 @Serializable
 @Entity(tableName = "tasks")
 data class Task(
-    @PrimaryKey(autoGenerate = true)
-    val id: Int = 0,
+    @PrimaryKey(autoGenerate = true) val id: Int = 0,
     val title: String,
     val description: String = "",
     val isCompleted: Boolean = false,
     val category: String = "General",
     val createdAt: Long = System.currentTimeMillis(),
-    val dueDate: Long? = null
+    val dueDate: Long? = null,
 )

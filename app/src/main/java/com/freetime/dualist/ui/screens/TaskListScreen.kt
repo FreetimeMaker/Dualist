@@ -41,7 +41,7 @@ fun TaskListScreen(
     onAddTask: (String, String, String) -> Unit,
     onExportTasks: (Uri) -> Unit,
     onImportTasks: (Uri) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
     var showAddDialog by remember { mutableStateOf(false) }
@@ -51,17 +51,19 @@ fun TaskListScreen(
     var newTaskDescription by remember { mutableStateOf("") }
     var newTaskCategory by remember { mutableStateOf("") }
 
-    val exportLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.CreateDocument("application/json")
-    ) { uri ->
-        uri?.let { onExportTasks(it) }
-    }
+    val exportLauncher =
+        rememberLauncherForActivityResult(
+            ActivityResultContracts.CreateDocument("application/json"),
+        ) { uri ->
+            uri?.let { onExportTasks(it) }
+        }
 
-    val importLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.GetContent()
-    ) { uri ->
-        uri?.let { onImportTasks(it) }
-    }
+    val importLauncher =
+        rememberLauncherForActivityResult(
+            ActivityResultContracts.GetContent(),
+        ) { uri ->
+            uri?.let { onImportTasks(it) }
+        }
 
     Scaffold(
         topBar = {
@@ -74,83 +76,146 @@ fun TaskListScreen(
                             onSearch = { isSearchActive = false },
                             expanded = true,
                             onExpandedChange = { isSearchActive = it },
-                            placeholder = { Text(stringResource(R.string.search_placeholder)) },
-                            leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
-                            trailingIcon = { 
-                                IconButton(onClick = { isSearchActive = false; onSearchQueryChange("") }) {
-                                    Icon(Icons.Default.Close, contentDescription = stringResource(R.string.back_nav_desc))
+                            placeholder = {
+                                Text(
+                                    stringResource(R.string.search_placeholder),
+                                )
+                            },
+                            leadingIcon = {
+                                Icon(
+                                    Icons.Default.Search,
+                                    contentDescription = null,
+                                )
+                            },
+                            trailingIcon = {
+                                IconButton(
+                                    onClick = {
+                                        isSearchActive = false
+                                        onSearchQueryChange("")
+                                    },
+                                ) {
+                                    Icon(
+                                        Icons.Default.Close,
+                                        contentDescription =
+                                            stringResource(
+                                                R.string.back_nav_desc,
+                                            ),
+                                    )
                                 }
                             },
                         )
                     },
                     expanded = true,
                     onExpandedChange = { isSearchActive = it },
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
                 ) {}
             } else {
                 LargeTopAppBar(
-                    title = { 
+                    title = {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.List,
                                 contentDescription = null,
                                 modifier = Modifier.size(32.dp),
-                                tint = MaterialTheme.colorScheme.primary
+                                tint = MaterialTheme.colorScheme.primary,
                             )
                             Spacer(modifier = Modifier.width(12.dp))
                             Text(
                                 stringResource(R.string.app_name),
-                                fontWeight = FontWeight.Bold
+                                fontWeight = FontWeight.Bold,
                             )
                         }
                     },
                     actions = {
                         IconButton(onClick = { isSearchActive = true }) {
-                            Icon(Icons.Default.Search, contentDescription = stringResource(R.string.search_content_desc))
+                            Icon(
+                                Icons.Default.Search,
+                                contentDescription =
+                                    stringResource(
+                                        R.string.search_content_desc,
+                                    ),
+                            )
                         }
                         IconButton(onClick = { showMenu = true }) {
-                            Icon(Icons.Default.MoreVert, contentDescription = stringResource(R.string.menu_content_desc))
+                            Icon(
+                                Icons.Default.MoreVert,
+                                contentDescription =
+                                    stringResource(R.string.menu_content_desc),
+                            )
                         }
                         DropdownMenu(
                             expanded = showMenu,
-                            onDismissRequest = { showMenu = false }
+                            onDismissRequest = { showMenu = false },
                         ) {
                             DropdownMenuItem(
-                                text = { Text(stringResource(R.string.changelog_label)) },
-                                onClick = { 
+                                text = {
+                                    Text(
+                                        stringResource(
+                                            R.string.changelog_label,
+                                        ),
+                                    )
+                                },
+                                onClick = {
                                     showMenu = false
-                                    context.startActivity(Intent(context, ChangeLogActivity::class.java))
-                                }
+                                    context.startActivity(
+                                        Intent(
+                                            context,
+                                            ChangeLogActivity::class.java,
+                                        ),
+                                    )
+                                },
                             )
                             DropdownMenuItem(
-                                text = { Text(stringResource(R.string.donate_title)) },
-                                onClick = { 
+                                text = {
+                                    Text(stringResource(R.string.donate_title))
+                                },
+                                onClick = {
                                     showMenu = false
-                                    context.startActivity(Intent(context, DonateActivity::class.java))
-                                }
+                                    context.startActivity(
+                                        Intent(
+                                            context,
+                                            DonateActivity::class.java,
+                                        ),
+                                    )
+                                },
                             )
                             HorizontalDivider()
                             DropdownMenuItem(
-                                text = { Text(stringResource(R.string.export_tasks_label)) },
-                                onClick = { 
+                                text = {
+                                    Text(
+                                        stringResource(
+                                            R.string.export_tasks_label,
+                                        ),
+                                    )
+                                },
+                                onClick = {
                                     showMenu = false
                                     exportLauncher.launch("dualist_backup.json")
-                                }
+                                },
                             )
                             DropdownMenuItem(
-                                text = { Text(stringResource(R.string.import_tasks_label)) },
-                                onClick = { 
+                                text = {
+                                    Text(
+                                        stringResource(
+                                            R.string.import_tasks_label,
+                                        ),
+                                    )
+                                },
+                                onClick = {
                                     showMenu = false
                                     importLauncher.launch("application/json")
-                                }
+                                },
                             )
                         }
                     },
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surface,
-                        titleContentColor = MaterialTheme.colorScheme.onSurface,
-                        scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer
-                    )
+                    colors =
+                        TopAppBarDefaults.topAppBarColors(
+                            containerColor = MaterialTheme.colorScheme.surface,
+                            titleContentColor =
+                                MaterialTheme.colorScheme.onSurface,
+                            scrolledContainerColor =
+                                MaterialTheme.colorScheme.surfaceContainer,
+                        ),
                 )
             }
         },
@@ -158,20 +223,26 @@ fun TaskListScreen(
             LargeFloatingActionButton(
                 onClick = { showAddDialog = true },
                 containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary
+                contentColor = MaterialTheme.colorScheme.onPrimary,
             ) {
                 Icon(
-                    Icons.Default.Add, 
+                    Icons.Default.Add,
                     contentDescription = stringResource(R.string.add_task),
-                    modifier = Modifier.size(36.dp)
+                    modifier = Modifier.size(36.dp),
                 )
             }
-        }
+        },
     ) { padding ->
         Column(modifier = modifier.padding(padding).fillMaxSize()) {
             if (tasks.isEmpty()) {
-                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text(stringResource(R.string.no_tasks), style = MaterialTheme.typography.bodyLarge)
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        stringResource(R.string.no_tasks),
+                        style = MaterialTheme.typography.bodyLarge,
+                    )
                 }
             } else {
                 LazyColumn {
@@ -179,7 +250,10 @@ fun TaskListScreen(
                         val dismissState = rememberSwipeToDismissBoxState()
 
                         LaunchedEffect(dismissState.currentValue) {
-                            if (dismissState.currentValue == SwipeToDismissBoxValue.EndToStart) {
+                            if (
+                                dismissState.currentValue ==
+                                    SwipeToDismissBoxValue.EndToStart
+                            ) {
                                 onDeleteTask(task)
                             }
                         }
@@ -188,21 +262,29 @@ fun TaskListScreen(
                             state = dismissState,
                             enableDismissFromStartToEnd = false,
                             backgroundContent = {
-                                val color = when (dismissState.dismissDirection) {
-                                    SwipeToDismissBoxValue.EndToStart -> MaterialTheme.colorScheme.errorContainer
-                                    else -> Color.Transparent
-                                }
+                                val color =
+                                    when (dismissState.dismissDirection) {
+                                        SwipeToDismissBoxValue.EndToStart ->
+                                            MaterialTheme.colorScheme
+                                                .errorContainer
+                                        else -> Color.Transparent
+                                    }
                                 Box(
-                                    modifier = Modifier
-                                        .fillMaxSize()
-                                        .background(color)
-                                        .padding(horizontal = 24.dp),
-                                    contentAlignment = Alignment.CenterEnd
+                                    modifier =
+                                        Modifier.fillMaxSize()
+                                            .background(color)
+                                            .padding(horizontal = 24.dp),
+                                    contentAlignment = Alignment.CenterEnd,
                                 ) {
                                     Icon(
                                         Icons.Default.Delete,
-                                        contentDescription = stringResource(R.string.delete_content_desc),
-                                        tint = MaterialTheme.colorScheme.onErrorContainer
+                                        contentDescription =
+                                            stringResource(
+                                                R.string.delete_content_desc,
+                                            ),
+                                        tint =
+                                            MaterialTheme.colorScheme
+                                                .onErrorContainer,
                                     )
                                 }
                             },
@@ -211,9 +293,17 @@ fun TaskListScreen(
                                 headlineContent = {
                                     Text(
                                         text = task.title,
-                                        textDecoration = if (task.isCompleted) TextDecoration.LineThrough else null,
-                                        style = MaterialTheme.typography.titleMedium,
-                                        fontWeight = if (task.isCompleted) FontWeight.Normal else FontWeight.SemiBold
+                                        textDecoration =
+                                            if (task.isCompleted)
+                                                TextDecoration.LineThrough
+                                            else null,
+                                        style =
+                                            MaterialTheme.typography
+                                                .titleMedium,
+                                        fontWeight =
+                                            if (task.isCompleted)
+                                                FontWeight.Normal
+                                            else FontWeight.SemiBold,
                                     )
                                 },
                                 supportingContent = {
@@ -222,42 +312,73 @@ fun TaskListScreen(
                                             Text(
                                                 task.description,
                                                 maxLines = 1,
-                                                style = MaterialTheme.typography.bodySmall
+                                                style =
+                                                    MaterialTheme.typography
+                                                        .bodySmall,
                                             )
                                         }
                                         SuggestionChip(
-                                            onClick = { },
-                                            label = { Text(task.category, style = MaterialTheme.typography.labelSmall) },
-                                            modifier = Modifier.height(24.dp)
+                                            onClick = {},
+                                            label = {
+                                                Text(
+                                                    task.category,
+                                                    style =
+                                                        MaterialTheme.typography
+                                                            .labelSmall,
+                                                )
+                                            },
+                                            modifier = Modifier.height(24.dp),
                                         )
                                     }
                                 },
                                 leadingContent = {
                                     IconButton(
                                         onClick = { onToggleTask(task) },
-                                        modifier = Modifier.size(48.dp)
+                                        modifier = Modifier.size(48.dp),
                                     ) {
                                         Icon(
-                                            imageVector = if (task.isCompleted) Icons.Filled.CheckCircle else Icons.Outlined.Circle,
-                                            contentDescription = stringResource(R.string.toggle_completion),
-                                            tint = if (task.isCompleted) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
-                                            modifier = Modifier.size(28.dp)
+                                            imageVector =
+                                                if (task.isCompleted)
+                                                    Icons.Filled.CheckCircle
+                                                else Icons.Outlined.Circle,
+                                            contentDescription =
+                                                stringResource(
+                                                    R.string.toggle_completion,
+                                                ),
+                                            tint =
+                                                if (task.isCompleted)
+                                                    MaterialTheme.colorScheme
+                                                        .primary
+                                                else
+                                                    MaterialTheme.colorScheme
+                                                        .outline,
+                                            modifier = Modifier.size(28.dp),
                                         )
                                     }
                                 },
-                                colors = ListItemDefaults.colors(
-                                    containerColor = if (task.isCompleted) 
-                                        MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f) 
-                                    else MaterialTheme.colorScheme.surface
-                                ),
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clickable { onTaskClick(task) }
+                                colors =
+                                    ListItemDefaults.colors(
+                                        containerColor =
+                                            if (task.isCompleted)
+                                                MaterialTheme.colorScheme
+                                                    .surfaceVariant
+                                                    .copy(alpha = 0.5f)
+                                            else
+                                                MaterialTheme.colorScheme
+                                                    .surface,
+                                    ),
+                                modifier =
+                                    Modifier.fillMaxWidth().clickable {
+                                        onTaskClick(task)
+                                    },
                             )
                         }
                         HorizontalDivider(
                             modifier = Modifier.padding(horizontal = 16.dp),
-                            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
+                            color =
+                                MaterialTheme.colorScheme.outlineVariant.copy(
+                                    alpha = 0.5f,
+                                ),
                         )
                     }
                 }
@@ -268,34 +389,55 @@ fun TaskListScreen(
     if (showAddDialog) {
         AlertDialog(
             onDismissRequest = { showAddDialog = false },
-            title = { Text(stringResource(R.string.new_task), style = MaterialTheme.typography.headlineSmall) },
+            title = {
+                Text(
+                    stringResource(R.string.new_task),
+                    style = MaterialTheme.typography.headlineSmall,
+                )
+            },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     OutlinedTextField(
                         value = newTaskTitle,
                         onValueChange = { newTaskTitle = it },
                         label = { Text(stringResource(R.string.task_title)) },
-                        placeholder = { Text(stringResource(R.string.task_title_placeholder)) },
+                        placeholder = {
+                            Text(
+                                stringResource(R.string.task_title_placeholder),
+                            )
+                        },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
-                        shape = MaterialTheme.shapes.medium
+                        shape = MaterialTheme.shapes.medium,
                     )
                     OutlinedTextField(
                         value = newTaskDescription,
                         onValueChange = { newTaskDescription = it },
-                        label = { Text(stringResource(R.string.description_label)) },
-                        placeholder = { Text(stringResource(R.string.optional_details_placeholder)) },
+                        label = {
+                            Text(stringResource(R.string.description_label))
+                        },
+                        placeholder = {
+                            Text(
+                                stringResource(
+                                    R.string.optional_details_placeholder,
+                                ),
+                            )
+                        },
                         modifier = Modifier.fillMaxWidth(),
-                        shape = MaterialTheme.shapes.medium
+                        shape = MaterialTheme.shapes.medium,
                     )
                     OutlinedTextField(
                         value = newTaskCategory,
                         onValueChange = { newTaskCategory = it },
-                        label = { Text(stringResource(R.string.category_label)) },
-                        placeholder = { Text(stringResource(R.string.category_placeholder)) },
+                        label = {
+                            Text(stringResource(R.string.category_label))
+                        },
+                        placeholder = {
+                            Text(stringResource(R.string.category_placeholder))
+                        },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
-                        shape = MaterialTheme.shapes.medium
+                        shape = MaterialTheme.shapes.medium,
                     )
                 }
             },
@@ -304,9 +446,11 @@ fun TaskListScreen(
                     onClick = {
                         if (newTaskTitle.isNotBlank()) {
                             onAddTask(
-                                newTaskTitle, 
-                                newTaskDescription, 
-                                if (newTaskCategory.isNotBlank()) newTaskCategory else "General"
+                                newTaskTitle,
+                                newTaskDescription,
+                                if (newTaskCategory.isNotBlank())
+                                    newTaskCategory
+                                else "General",
                             )
                             newTaskTitle = ""
                             newTaskDescription = ""
@@ -314,22 +458,24 @@ fun TaskListScreen(
                             showAddDialog = false
                         }
                     },
-                    shape = MaterialTheme.shapes.medium
+                    shape = MaterialTheme.shapes.medium,
                 ) {
                     Text(stringResource(R.string.add_task))
                 }
             },
             dismissButton = {
-                TextButton(onClick = { 
-                    showAddDialog = false
-                    newTaskTitle = ""
-                    newTaskDescription = ""
-                    newTaskCategory = ""
-                }) {
+                TextButton(
+                    onClick = {
+                        showAddDialog = false
+                        newTaskTitle = ""
+                        newTaskDescription = ""
+                        newTaskCategory = ""
+                    },
+                ) {
                     Text(stringResource(R.string.cancel))
                 }
             },
-            shape = MaterialTheme.shapes.extraLarge
+            shape = MaterialTheme.shapes.extraLarge,
         )
     }
 }

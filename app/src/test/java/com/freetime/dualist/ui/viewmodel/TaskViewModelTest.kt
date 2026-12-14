@@ -32,13 +32,16 @@ class TaskViewModelTest {
     fun setup() {
         Dispatchers.setMain(testDispatcher)
         val context = ApplicationProvider.getApplicationContext<Application>()
-        database = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java)
-            .allowMainThreadQueries()
-            .build()
-        
-        // Note: TaskViewModel currently creates its own database instance via AppDatabase.getDatabase(application).
+        database =
+            Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java)
+                .allowMainThreadQueries()
+                .build()
+
+        // Note: TaskViewModel currently creates its own database instance via
+        // AppDatabase.getDatabase(application).
         // For production testing, we would ideally use dependency injection.
-        // For this MVP, we'll assume the logic in TaskViewModel is correct or refactor it for testability if needed.
+        // For this MVP, we'll assume the logic in TaskViewModel is correct or
+        // refactor it for testability if needed.
         viewModel = TaskViewModel(context)
     }
 

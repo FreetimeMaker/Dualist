@@ -21,17 +21,17 @@ import com.freetime.dualist.data.Task
 fun TaskDetailScreen(
     task: Task?,
     onDeleteTask: (Task) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { 
+                title = {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
                             imageVector = Icons.Default.Info,
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary
+                            tint = MaterialTheme.colorScheme.primary,
                         )
                         Spacer(modifier = Modifier.width(12.dp))
                         Text(stringResource(R.string.task_details))
@@ -41,80 +41,110 @@ fun TaskDetailScreen(
                     if (task != null) {
                         FilledTonalIconButton(
                             onClick = { onDeleteTask(task) },
-                            colors = IconButtonDefaults.filledTonalIconButtonColors(
-                                containerColor = MaterialTheme.colorScheme.errorContainer,
-                                contentColor = MaterialTheme.colorScheme.onErrorContainer
-                            )
+                            colors =
+                                IconButtonDefaults.filledTonalIconButtonColors(
+                                    containerColor =
+                                        MaterialTheme.colorScheme
+                                            .errorContainer,
+                                    contentColor =
+                                        MaterialTheme.colorScheme
+                                            .onErrorContainer,
+                                ),
                         ) {
                             Icon(
-                                Icons.Default.Delete, 
-                                contentDescription = stringResource(R.string.delete_task)
+                                Icons.Default.Delete,
+                                contentDescription =
+                                    stringResource(R.string.delete_task),
                             )
                         }
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface
-                )
+                colors =
+                    TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.surface,
+                    ),
             )
-        }
+        },
     ) { padding ->
         Box(
-            modifier = modifier
-                .padding(padding)
-                .fillMaxSize(),
-            contentAlignment = Alignment.Center
+            modifier = modifier.padding(padding).fillMaxSize(),
+            contentAlignment = Alignment.Center,
         ) {
             if (task != null) {
                 Card(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(16.dp),
+                    modifier = Modifier.fillMaxSize().padding(16.dp),
                     shape = MaterialTheme.shapes.extraLarge,
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f)
-                    )
+                    colors =
+                        CardDefaults.cardColors(
+                            containerColor =
+                                MaterialTheme.colorScheme.surfaceVariant.copy(
+                                    alpha = 0.3f,
+                                ),
+                        ),
                 ) {
                     Column(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(24.dp),
-                        horizontalAlignment = Alignment.Start
+                        modifier = Modifier.fillMaxSize().padding(24.dp),
+                        horizontalAlignment = Alignment.Start,
                     ) {
                         Text(
                             text = task.title,
                             style = MaterialTheme.typography.headlineMedium,
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface
+                            color = MaterialTheme.colorScheme.onSurface,
                         )
                         Spacer(modifier = Modifier.height(12.dp))
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
                             Surface(
                                 shape = MaterialTheme.shapes.medium,
-                                color = if (task.isCompleted) 
-                                    MaterialTheme.colorScheme.primaryContainer 
-                                else MaterialTheme.colorScheme.secondaryContainer
+                                color =
+                                    if (task.isCompleted)
+                                        MaterialTheme.colorScheme
+                                            .primaryContainer
+                                    else
+                                        MaterialTheme.colorScheme
+                                            .secondaryContainer,
                             ) {
                                 Text(
-                                    text = if (task.isCompleted) 
-                                        stringResource(R.string.status_completed) 
-                                    else stringResource(R.string.status_pending),
+                                    text =
+                                        if (task.isCompleted)
+                                            stringResource(
+                                                R.string.status_completed,
+                                            )
+                                        else
+                                            stringResource(
+                                                R.string.status_pending,
+                                            ),
                                     style = MaterialTheme.typography.labelLarge,
-                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                                    color = if (task.isCompleted) 
-                                        MaterialTheme.colorScheme.onPrimaryContainer 
-                                    else MaterialTheme.colorScheme.onSecondaryContainer
+                                    modifier =
+                                        Modifier.padding(
+                                            horizontal = 12.dp,
+                                            vertical = 6.dp,
+                                        ),
+                                    color =
+                                        if (task.isCompleted)
+                                            MaterialTheme.colorScheme
+                                                .onPrimaryContainer
+                                        else
+                                            MaterialTheme.colorScheme
+                                                .onSecondaryContainer,
                                 )
                             }
-                            
+
                             SuggestionChip(
-                                onClick = { },
+                                onClick = {},
                                 label = { Text(task.category) },
                                 shape = MaterialTheme.shapes.medium,
-                                colors = SuggestionChipDefaults.suggestionChipColors(
-                                    containerColor = MaterialTheme.colorScheme.tertiaryContainer,
-                                    labelColor = MaterialTheme.colorScheme.onTertiaryContainer
-                                )
+                                colors =
+                                    SuggestionChipDefaults.suggestionChipColors(
+                                        containerColor =
+                                            MaterialTheme.colorScheme
+                                                .tertiaryContainer,
+                                        labelColor =
+                                            MaterialTheme.colorScheme
+                                                .onTertiaryContainer,
+                                    ),
                             )
                         }
                         Spacer(modifier = Modifier.height(24.dp))
@@ -122,20 +152,23 @@ fun TaskDetailScreen(
                             text = stringResource(R.string.description_label),
                             style = MaterialTheme.typography.titleSmall,
                             color = MaterialTheme.colorScheme.primary,
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.Bold,
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         if (task.description.isNotEmpty()) {
                             Text(
                                 text = task.description,
                                 style = MaterialTheme.typography.bodyLarge,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                color =
+                                    MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         } else {
                             Text(
                                 text = stringResource(R.string.no_description),
                                 style = MaterialTheme.typography.bodyLarge,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                                color =
+                                    MaterialTheme.colorScheme.onSurfaceVariant
+                                        .copy(alpha = 0.6f),
                             )
                         }
                     }
@@ -144,7 +177,7 @@ fun TaskDetailScreen(
                 Text(
                     text = stringResource(R.string.select_task_prompt),
                     style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }

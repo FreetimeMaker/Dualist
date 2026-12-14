@@ -10,21 +10,24 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun taskDao(): TaskDao
 
     companion object {
-        @Volatile
-        private var INSTANCE: AppDatabase? = null
+        @Volatile private var INSTANCE: AppDatabase? = null
 
         fun getDatabase(context: Context): AppDatabase {
-            return INSTANCE ?: synchronized(this) {
-                val instance = Room.databaseBuilder(
-                    context.applicationContext,
-                    AppDatabase::class.java,
-                    "dualist_database_v2"
-                )
-                .fallbackToDestructiveMigration(dropAllTables = true)
-                .build()
-                INSTANCE = instance
-                instance
-            }
+            return INSTANCE
+                ?: synchronized(this) {
+                    val instance =
+                        Room.databaseBuilder(
+                                context.applicationContext,
+                                AppDatabase::class.java,
+                                "dualist_database_v2",
+                            )
+                            .fallbackToDestructiveMigration(
+                                dropAllTables = true,
+                            )
+                            .build()
+                    INSTANCE = instance
+                    instance
+                }
         }
     }
 }

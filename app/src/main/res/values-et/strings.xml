@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8" ?>
 <resources>
     <string name="app_name">Dualist</string>
     <string name="add_task">Lisas ülesanne</string>
@@ -13,15 +13,21 @@
     <string name="status_pending">Ootel</string>
     <string name="description_label">Kirjeldus</string>
     <string name="no_description">Sellel ülesandel pole kirjeldust.</string>
-    <string name="select_task_prompt">Üksikasjade nägemiseks klõpsa temal</string>
+    <string
+        name="select_task_prompt"
+    >Üksikasjade nägemiseks klõpsa temal</string>
     <string name="toggle_completion">Lülita tehtud olek sisse/välja</string>
     <string name="whats_new_title">Mida on meil uut</string>
     <string name="back_nav_desc">Mine tagasi</string>
     <string name="donate_title">Toeta rahaliselt</string>
     <string name="support_development">Toeta arendust</string>
-    <string name="select_option_msg">Vali toetusmeetod, mis on sinu jaoks mugavaim.</string>
+    <string
+        name="select_option_msg"
+    >Vali toetusmeetod, mis on sinu jaoks mugavaim.</string>
     <string name="about_developer_title">Teave arendaja kohta</string>
-    <string name="about_developer_text">FreetimeMaker on sõltumatu arendaja, kes keskendub privaatsele ja avatud lähtekoodiga tarkvara loomisele.</string>
+    <string
+        name="about_developer_text"
+    >FreetimeMaker on sõltumatu arendaja, kes keskendub privaatsele ja avatud lähtekoodiga tarkvara loomisele.</string>
     <string name="crypto_label">Krüptivääring</string>
     <string name="DonViaOxaPay">OxaPay</string>
     <string name="DonViaBTC">Bitcoin (BTC)</string>
@@ -48,15 +54,23 @@
     <string name="crypto_btc_label">Bitcoin (BTC)</string>
     <string name="crypto_ltc_label">Litecoin (LTC)</string>
     <string name="cl_v143_fix_start">Dualisti algne versioon.</string>
-    <string name="cl_v142_added_api">Lisandus Roomi andmebaasiabstraktsioonikihi tugi.</string>
+    <string
+        name="cl_v142_added_api"
+    >Lisandus Roomi andmebaasiabstraktsioonikihi tugi.</string>
     <string name="cl_v141_more_dons">Lisandusid toetamise võimalused.</string>
-    <string name="cl_v140_api">Parem kasutajaliides ja rakenduses liikumise loogika.</string>
-    <string name="cl_v139_fix_dons">Veaparandused ja senisest parem jõudlus.</string>
+    <string
+        name="cl_v140_api"
+    >Parem kasutajaliides ja rakenduses liikumise loogika.</string>
+    <string
+        name="cl_v139_fix_dons"
+    >Veaparandused ja senisest parem jõudlus.</string>
     <string name="wallet_addresses_title">Digikukrute aadressid</string>
     <string name="address_copied">Aadress on kopeeritud lõikelauale</string>
     <string name="copy_address">Kopeeri aadress</string>
     <string name="donation_mission_title">Toetuse eesmärk</string>
-    <string name="donation_mission_text">Sinu toetus aitab Dualistil jääda reklaamivabaks ja avatud lähtekoodiga rakendusena.</string>
+    <string
+        name="donation_mission_text"
+    >Sinu toetus aitab Dualistil jääda reklaamivabaks ja avatud lähtekoodiga rakendusena.</string>
     <string name="cash_label">Vääringud ja sponsorid</string>
     <string name="DonViaGHSponsors">GitHub Sponsors</string>
     <string name="show_wallet_addresses">Näita digikukrute aadresse</string>
@@ -69,34 +83,68 @@
     <string name="export_tasks_label">Ekspordi ülesanded</string>
     <string name="import_tasks_label">Impordi ülesanded</string>
     <string name="delete_content_desc">Kustuta</string>
-    <string name="optional_details_placeholder">Täpsemad üksikasjad (valikuline)…</string>
+    <string
+        name="optional_details_placeholder"
+    >Täpsemad üksikasjad (valikuline)…</string>
     <string name="reminder_default_title">Ülesande meeldetuletus</string>
     <string name="reminder_channel_name">Meeldetuletused</string>
-    <string name="reminder_content_text">Ära unusta oma ülesannet täita!</string>
-    <string name="DonViaNOWPayments">Toeta NOWPayments teenuse vahendusel</string>
+    <string
+        name="reminder_content_text"
+    >Ära unusta oma ülesannet täita!</string>
+    <string
+        name="DonViaNOWPayments"
+    >Toeta NOWPayments teenuse vahendusel</string>
     <string name="wallet_xmr_label">XMR</string>
     <string name="wallet_btc_only_label">BTC (vaid BTC)</string>
     <string name="wallet_ltc_only_label">LTC (vaid LTC)</string>
     <string name="wallet_eth_only_label">ETH (vaid ETH)</string>
     <string name="wallet_sol_only_label">SOL (vaid SOL)</string>
-    <string name="cl_v116_detail1">Pinu sisemisi muudatusi, mis tagavad, et F-Droidi kompileerimine toimib nüüd tõrgeteta</string>
-    <string name="cl_v115_detail1">Loodetavasti on see viga nüüd parandatud</string>
-    <string name="cl_v113_detail1">F-Droidi korratava kompileerimise viga on nüüd (loodetavasti) korras</string>
-    <string name="cl_v112_detail1">F-Droidi korratava kompileerimise viga on nüüd korras</string>
-    <string name="cl_v111_detail1">Parandasime rakenduse kokkujooksmise käivitamisel</string>
-    <string name="cl_v110_detail1">Lisasime ülesannete otsingu ja filtreerimise.</string>
+    <string
+        name="cl_v116_detail1"
+    >Pinu sisemisi muudatusi, mis tagavad, et F-Droidi kompileerimine toimib nüüd tõrgeteta</string>
+    <string
+        name="cl_v115_detail1"
+    >Loodetavasti on see viga nüüd parandatud</string>
+    <string
+        name="cl_v113_detail1"
+    >F-Droidi korratava kompileerimise viga on nüüd (loodetavasti) korras</string>
+    <string
+        name="cl_v112_detail1"
+    >F-Droidi korratava kompileerimise viga on nüüd korras</string>
+    <string
+        name="cl_v111_detail1"
+    >Parandasime rakenduse kokkujooksmise käivitamisel</string>
+    <string
+        name="cl_v110_detail1"
+    >Lisasime ülesannete otsingu ja filtreerimise.</string>
     <string name="cl_v110_detail2">Lisasime viipamisega kustutamise.</string>
-    <string name="cl_v110_detail3">Lisasime kategooriate ja siltide toe.</string>
-    <string name="cl_v110_detail4">Lõimisime kohaliku JSON-ipõhise varunduse ja taastamise.</string>
-    <string name="cl_v110_detail5">Parandasime Material 3 kujunduskeele põhist menüülahenduse.</string>
-    <string name="cl_v110_detail6">Lisasime ülesannete meeldetuletused ja kohalikud teavitused.</string>
+    <string
+        name="cl_v110_detail3"
+    >Lisasime kategooriate ja siltide toe.</string>
+    <string
+        name="cl_v110_detail4"
+    >Lõimisime kohaliku JSON-ipõhise varunduse ja taastamise.</string>
+    <string
+        name="cl_v110_detail5"
+    >Parandasime Material 3 kujunduskeele põhist menüülahenduse.</string>
+    <string
+        name="cl_v110_detail6"
+    >Lisasime ülesannete meeldetuletused ja kohalikud teavitused.</string>
     <string name="cl_v100_detail1">Esimene versioon.</string>
-    <string name="cl_v100_detail2">Kohalikus nutiseadmes toimiv andmekogu.</string>
+    <string
+        name="cl_v100_detail2"
+    >Kohalikus nutiseadmes toimiv andmekogu.</string>
     <string name="cl_v100_detail3">Kujundus Material 3 kujunduskeeles.</string>
     <string name="cl_v100_detail4">Kohanduv kahepaanine küljendus.</string>
-    <string name="cl_v117_detail1">F-Droidi korratava kompileerimise viga on (loodetavasti) korras</string>
-    <string name="cl_v114_detail1">F-Droidi korratava kompileerimise viga on nüüd (loodetavasti) korras</string>
+    <string
+        name="cl_v117_detail1"
+    >F-Droidi korratava kompileerimise viga on (loodetavasti) korras</string>
+    <string
+        name="cl_v114_detail1"
+    >F-Droidi korratava kompileerimise viga on nüüd (loodetavasti) korras</string>
     <string name="category_label">Kategooria</string>
     <string name="category_placeholder">nt. Töö, Isiklik, Ostud</string>
-    <string name="cl_v118_detail1">Lisasime ülesannete kategooriad ja parandasime GitHub Actionsi töövoo</string>
+    <string
+        name="cl_v118_detail1"
+    >Lisasime ülesannete kategooriad ja parandasime GitHub Actionsi töövoo</string>
 </resources>

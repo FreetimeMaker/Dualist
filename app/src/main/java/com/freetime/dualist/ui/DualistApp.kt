@@ -31,22 +31,25 @@ fun DualistApp(viewModel: TaskViewModel = viewModel()) {
                 onSearchQueryChange = { viewModel.onSearchQueryChange(it) },
                 onTaskClick = { task ->
                     scope.launch {
-                        navigator.navigateTo(ListDetailPaneScaffoldRole.Detail, task.id)
+                        navigator.navigateTo(
+                            ListDetailPaneScaffoldRole.Detail,
+                            task.id,
+                        )
                     }
                 },
                 onToggleTask = { viewModel.toggleTaskCompletion(it) },
                 onDeleteTask = { viewModel.deleteTask(it) },
-                onAddTask = { title, description, category -> 
-                    viewModel.addTask(title, description, category) 
+                onAddTask = { title, description, category ->
+                    viewModel.addTask(title, description, category)
                 },
                 onExportTasks = { viewModel.exportTasks(it) },
-                onImportTasks = { viewModel.importTasks(it) }
+                onImportTasks = { viewModel.importTasks(it) },
             )
         },
         detailPane = {
             val taskId = navigator.currentDestination?.contentKey
             val task = taskId?.let { viewModel.getTaskById(it) }
-            
+
             TaskDetailScreen(
                 task = task,
                 onDeleteTask = {
@@ -54,8 +57,8 @@ fun DualistApp(viewModel: TaskViewModel = viewModel()) {
                     scope.launch {
                         navigator.navigateBack()
                     }
-                }
+                },
             )
-        }
+        },
     )
 }

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8" ?>
 <resources>
     <string name="app_name">Dualist</string>
     <string name="add_task">添加任务</string>
@@ -21,9 +21,13 @@
     <string name="support_development">支持开发</string>
     <string name="select_option_msg">选择最适合您的捐赠方式。</string>
     <string name="about_developer_title">关于开发者</string>
-    <string name="about_developer_text">FreetimeMaker 是一位专注于开发隐私友好型开源软件的独立开发者。</string>
+    <string
+        name="about_developer_text"
+    >FreetimeMaker 是一位专注于开发隐私友好型开源软件的独立开发者。</string>
     <string name="donation_mission_title">捐赠宗旨</string>
-    <string name="donation_mission_text">您的支持有助于让 Dualist 保持无广告且开源的状态。</string>
+    <string
+        name="donation_mission_text"
+    >您的支持有助于让 Dualist 保持无广告且开源的状态。</string>
     <string name="cash_label">法币与赞助者</string>
     <string name="DonViaGHSponsors">GitHub 赞助者</string>
     <string name="crypto_label">加密货币</string>
@@ -81,10 +85,16 @@
     <string name="wallet_ltc_only_label">LTC（仅限 LTC）</string>
     <string name="wallet_eth_only_label">ETH（仅限 ETH）</string>
     <string name="wallet_sol_only_label">SOL（仅限 SOL）</string>
-    <string name="cl_v116_detail1">进行了底层优化，因此 F-Droid 构建现在应该能成功运行</string>
+    <string
+        name="cl_v116_detail1"
+    >进行了底层优化，因此 F-Droid 构建现在应该能成功运行</string>
     <string name="cl_v115_detail1">希望现在已经修复了该错误</string>
-    <string name="cl_v114_detail1">（希望）已修复 F-Droid 可复现构建的错误</string>
-    <string name="cl_v113_detail1">修复了一个 F-Droid 可复现构建的错误 （希望）</string>
+    <string
+        name="cl_v114_detail1"
+    >（希望）已修复 F-Droid 可复现构建的错误</string>
+    <string
+        name="cl_v113_detail1"
+    >修复了一个 F-Droid 可复现构建的错误 （希望）</string>
     <string name="cl_v112_detail1">修复了一个 F-Droid 可复现构建的错误</string>
     <string name="cl_v111_detail1">修复了应用启动时崩溃的问题</string>
     <string name="cl_v110_detail1">为任务添加了搜索和筛选功能。</string>
@@ -98,5 +108,7 @@
     <string name="cl_v100_detail3">Material 3 设计。</string>
     <string name="cl_v100_detail4">自适应双窗格布局。</string>
     <string name="cl_v117_detail1">修复了 F-Droid 构建问题（希望）</string>
-    <string name="cl_v118_detail1">添加了任务类别并修复了 GitHub Actions 工作流</string>
+    <string
+        name="cl_v118_detail1"
+    >添加了任务类别并修复了 GitHub Actions 工作流</string>
 </resources>

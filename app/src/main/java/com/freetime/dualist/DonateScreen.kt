@@ -26,57 +26,69 @@ fun DonateScreen(onBack: () -> Unit) {
                 title = { Text(stringResource(R.string.donate_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back_nav_desc))
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription =
+                                stringResource(R.string.back_nav_desc),
+                        )
                     }
-                }
+                },
             )
-        }
+        },
     ) { innerPadding ->
         Column(
-            modifier = Modifier
-                .padding(innerPadding)
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(16.dp),
+            modifier =
+                Modifier.padding(innerPadding)
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
+                colors =
+                    CardDefaults.cardColors(
+                        containerColor =
+                            MaterialTheme.colorScheme.primaryContainer,
+                    ),
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(
                         text = stringResource(R.string.support_development),
                         style = MaterialTheme.typography.titleLarge,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
                     )
                     Spacer(Modifier.height(8.dp))
                     Text(
                         text = stringResource(R.string.select_option_msg),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
                     )
                 }
             }
 
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
-                )
+                colors =
+                    CardDefaults.cardColors(
+                        containerColor =
+                            MaterialTheme.colorScheme.surfaceVariant.copy(
+                                alpha = 0.5f,
+                            ),
+                    ),
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(
                         text = stringResource(R.string.about_developer_title),
                         style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.primary
+                        color = MaterialTheme.colorScheme.primary,
                     )
                     Spacer(Modifier.height(4.dp))
                     Text(
                         text = stringResource(R.string.about_developer_text),
                         style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
             }
@@ -84,36 +96,64 @@ fun DonateScreen(onBack: () -> Unit) {
             Text(
                 text = stringResource(R.string.cash_label),
                 style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.align(Alignment.Start).padding(top = 8.dp)
+                modifier = Modifier.align(Alignment.Start).padding(top = 8.dp),
             )
 
             DonateButton(text = stringResource(R.string.DonViaGHSponsors)) {
-                val intent = Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://github.com/sponsors/FreetimeMaker"))
+                val intent =
+                    Intent(
+                        Intent.ACTION_VIEW,
+                        android.net.Uri.parse(
+                            "https://github.com/sponsors/FreetimeMaker",
+                        ),
+                    )
                 context.startActivity(intent)
             }
 
             Text(
                 text = stringResource(R.string.crypto_label),
                 style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.align(Alignment.Start).padding(top = 8.dp)
+                modifier = Modifier.align(Alignment.Start).padding(top = 8.dp),
             )
 
-            DonateButton(text = stringResource(R.string.show_wallet_addresses)) {
-                context.startActivity(Intent(context, WalletAddressActivity::class.java))
+            DonateButton(
+                text = stringResource(R.string.show_wallet_addresses),
+            ) {
+                context.startActivity(
+                    Intent(context, WalletAddressActivity::class.java),
+                )
             }
 
             DonateButton(text = stringResource(R.string.DonViaNOWPayments)) {
-                val intent = Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://nowpayments.io/donation/Dualist"))
+                val intent =
+                    Intent(
+                        Intent.ACTION_VIEW,
+                        android.net.Uri.parse(
+                            "https://nowpayments.io/donation/Dualist",
+                        ),
+                    )
                 context.startActivity(intent)
             }
 
             DonateButton(text = stringResource(R.string.DonViaLTC)) {
-                val intent = Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://ncwallet.net/pay/77pudgy"))
+                val intent =
+                    Intent(
+                        Intent.ACTION_VIEW,
+                        android.net.Uri.parse(
+                            "https://ncwallet.net/pay/77pudgy",
+                        ),
+                    )
                 context.startActivity(intent)
             }
 
             DonateButton(text = stringResource(R.string.DonViaBTC)) {
-                val intent = Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://ncwallet.net/pay/60misly"))
+                val intent =
+                    Intent(
+                        Intent.ACTION_VIEW,
+                        android.net.Uri.parse(
+                            "https://ncwallet.net/pay/60misly",
+                        ),
+                    )
                 context.startActivity(intent)
             }
 
@@ -126,7 +166,7 @@ fun DonateScreen(onBack: () -> Unit) {
 fun DonateButton(text: String, onClick: () -> Unit) {
     OutlinedButton(
         onClick = onClick,
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth(),
     ) {
         Text(text)
     }

@@ -5,9 +5,11 @@ import kotlinx.coroutines.flow.Flow
 class TaskRepository(private val taskDao: TaskDao) {
     val allTasks: Flow<List<Task>> = taskDao.getAllTasks()
 
-    fun searchTasks(query: String): Flow<List<Task>> = taskDao.searchTasks(query)
+    fun searchTasks(query: String): Flow<List<Task>> =
+        taskDao.searchTasks(query)
 
-    fun getTasksByCategory(category: String): Flow<List<Task>> = taskDao.getTasksByCategory(category)
+    fun getTasksByCategory(category: String): Flow<List<Task>> =
+        taskDao.getTasksByCategory(category)
 
     suspend fun insert(task: Task) = taskDao.insertTask(task)
 

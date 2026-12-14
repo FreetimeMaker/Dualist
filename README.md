@@ -37,18 +37,19 @@ Built with **Jetpack Compose** and **Material 3**, Dualist follows a strict **Of
 ### Building the Project
 
 1. Clone the repository:
-   ```bash
-   git clone https://github.com/FreetimeMaker/Dualist.git
-   ```
+    ```bash
+    git clone https://github.com/FreetimeMaker/Dualist.git
+    ```
 2. Open the project in Android Studio.
 3. Build the project using the Gradle wrapper:
-   ```bash
-   ./gradlew assembleDebug
-   ```
+    ```bash
+    ./gradlew assembleDebug
+    ```
 
 ## 📦 Production Readiness
 
 This project is configured for production:
+
 - **Accessibility**: Support for screen readers (TalkBack).
 - **Security**: R8/ProGuard minification enabled for release builds.
 - **Testing**: Includes a foundation for unit and ViewModel tests.
@@ -75,4 +76,4 @@ This project is licensed under the Apache License 2.0 - see the [LICENSE](LICENS
 
 ---
 
-*Dualist - Simple, Adaptive, Private.*
+_Dualist - Simple, Adaptive, Private._

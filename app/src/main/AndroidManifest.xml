@@ -1,6 +1,8 @@
-<?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+>
 
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
@@ -14,12 +16,14 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Dualist">
+        android:theme="@style/Theme.Dualist"
+    >
         <activity
             android:name=".MainActivity"
             android:exported="true"
             android:label="@string/app_name"
-            android:theme="@style/Theme.Dualist">
+            android:theme="@style/Theme.Dualist"
+        >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -29,9 +33,15 @@
 
         <activity android:name=".ChangeLogActivity" android:exported="false" />
         <activity android:name=".DonateActivity" android:exported="false" />
-        <activity android:name=".WalletAddressActivity" android:exported="false" />
+        <activity
+            android:name=".WalletAddressActivity"
+            android:exported="false"
+        />
 
-        <receiver android:name=".reminder.ReminderReceiver" android:exported="false" />
+        <receiver
+            android:name=".reminder.ReminderReceiver"
+            android:exported="false"
+        />
     </application>
 
 </manifest>
