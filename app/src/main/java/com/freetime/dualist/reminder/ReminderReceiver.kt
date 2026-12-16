@@ -33,9 +33,7 @@ class ReminderReceiver : BroadcastReceiver() {
 
         val notification =
             NotificationCompat.Builder(context, channelId)
-                .setSmallIcon(
-                    R.drawable.ic_launcher_foreground,
-                ) // Use a proper icon if available
+                .setSmallIcon(R.mipmap.ic_launcher_foreground)
                 .setContentTitle(taskTitle)
                 .setContentText(
                     context.getString(R.string.reminder_content_text),
